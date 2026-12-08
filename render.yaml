@@ -1,0 +1,27 @@
+# Render Blueprint for the MathTests Browser proxy.
+# In Render: New -> Blueprint -> pick this repository. Render reads this file, creates the web
+# service and asks for the values marked "sync: false" (never commit those values).
+services:
+  - type: web
+    name: mathtests-proxy
+    runtime: node
+    plan: free # free sleeps after 15 min without visitors; "starter" stays on all the time
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY # Render puts a load balancer in front; per-IP limits need the real IP
+        value: "1"
+      - key: PROXY_TOKEN_SECRET # secret 1, the same value as on the MathTests site
+        sync: false
+      - key: PROXY_ADMIN_SECRET # secret 2, the same value as on the MathTests site
+        sync: false
+      - key: ALLOWED_PARENT_ORIGINS # the MathTests site address(es), comma separated
+        sync: false
+      - key: SOURCE_URL # this repository's GitHub address (AGPL source offer)
+        sync: false
+# PUBLIC_ORIGIN is not needed on Render: the service reads RENDER_EXTERNAL_URL automatically.

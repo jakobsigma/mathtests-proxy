@@ -51,7 +51,8 @@ export const config = {
     .filter(Boolean),
   // The public origin of this service (used to check the WebSocket Origin header). Defaults to
   // whatever Host the request came in on.
-  publicOrigin: env.PUBLIC_ORIGIN || "",
+  // Render sets RENDER_EXTERNAL_URL (https://<service>.onrender.com) automatically.
+  publicOrigin: env.PUBLIC_ORIGIN || env.RENDER_EXTERNAL_URL || "",
   trustProxy: env.TRUST_PROXY === "1",
   maxConnTotal: int(env.MAX_CONNECTIONS_TOTAL, 300),
   maxConnPerUser: int(env.MAX_CONNECTIONS_PER_USER, 10),

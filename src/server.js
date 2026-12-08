@@ -279,7 +279,8 @@ async function handleHttp(req, res) {
       "default-src 'self'",
       "script-src 'self' 'wasm-unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "connect-src 'self' ws: wss:",
+      // data:/blob: are fetched by the Scramjet controller when a page uses inline data URLs.
+      "connect-src 'self' ws: wss: data: blob:",
       "frame-src 'self'",
       "img-src 'self' data:",
       `frame-ancestors ${config.parentOrigins.join(" ")}`,
